@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+  }
+  .font-serif-passage {
+    font-family: 'IBM Plex Serif', Georgia, serif;
+  }
+  .font-mono-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+/* Magic UI Border Beam animation */
+@keyframes border-beam {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* Magic UI Shimmer */
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+/* RareUI Orb breathing */
+@keyframes orb-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.04);
+  }
+}
+
+/* Aceternity spotlight pulse */
+@keyframes spotlight-sweep {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate(-50%, -10%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate(-48%, -6%) scale(1.06);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer-slide 2.8s infinite;
+}
+
+.animate-orb {
+  animation: orb-float 4s ease-in-out infinite;
+}
+
+.animate-spotlight {
+  animation: spotlight-sweep 7s ease-in-out infinite;
+}
+
+/* Subtle dot background for Aceternity / Magic UI */
+.bg-dot-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-dot-grid-light {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
