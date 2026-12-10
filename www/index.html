@@ -14,7 +14,7 @@ document.getElementById('bfr').onclick=function(){location.reload()};
 document.getElementById('bfx').onclick=function(){try{localStorage.removeItem('ovr.html');localStorage.removeItem('ovr.lz');localStorage.removeItem('ovr.try')}catch(x){}location.reload()};
 },4500)})();
 </script>
-<meta name="app-build" content="2026-11-26.85">
+<meta name="app-build" content="2026-11-26.86">
 <script>(function(){try{var L=function(m){try{var a=JSON.parse(localStorage.getItem('upd.log')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('upd.log',JSON.stringify(a.slice(-16)))}catch(e){}};
 var cmp=function(a,b){var f=function(x){return String(x).split(/[-.]/).map(Number)},p=f(a),q=f(b);for(var i=0;i<4;i++){if((p[i]||0)!==(q[i]||0))return(p[i]||0)>(q[i]||0)?1:-1}return 0};
 var LZ=window.__lz=window.__lz||{enc:function(s){var b=new TextEncoder().encode(s),o=[],m=new Map(),n=257,w=b[0];for(var i=1;i<b.length;i++){var c=b[i],k=w*256+c,v=m.get(k);if(v!==undefined)w=v;else{o.push(w+32);if(n<32768)m.set(k,n++);else{o.push(288);m.clear();n=257}w=c}}o.push(w+32);var r='';for(i=0;i<o.length;i+=8192)r+=String.fromCharCode.apply(null,o.slice(i,i+8192));return r},dec:function(s){var P=[],S=[],n=257,pv=-1,out=new Uint8Array(1<<20),L=0,t=[];function put(x){if(L>=out.length){var q=new Uint8Array(out.length*2);q.set(out);out=q}out[L++]=x}function ex(c){t.length=0;while(c>=257){t.push(S[c]);c=P[c]}t.push(c);return t}for(var i=0;i<s.length;i++){var c=s.charCodeAt(i)-32;if(c===256){n=257;pv=-1;continue}if(pv===-1){put(c);pv=c;continue}var e,f;if(c<n){e=ex(c);f=e[e.length-1]}else{e=ex(pv);f=e[e.length-1];e.unshift(f)}for(var j=e.length-1;j>=0;j--)put(e[j]);if(n<32768){P[n]=pv;S[n]=f;n++}pv=c}return new TextDecoder().decode(out.subarray(0,L))}};
@@ -1308,6 +1308,7 @@ function renderExamHome(){
   <section class="hm-hero">${inprog?`<div class="hm-hl"><div class="hm-k">Test in progress</div><div class="hm-t">${esc(sess.title)}</div><div class="hm-s">Answers and timers were saved when you left.</div></div><div class="hm-ha"><button class="btn pri" data-act="resume">${ic('play')} Resume test</button><button class="btn" data-act="discard">Discard</button></div>`
    :`<div class="hm-hl"><div class="hm-k">${esc(EXC().name)} Mock Desk</div><div class="hm-t">${due?`${due} mistake${due>1?'s':''} due for review`:atts.length?'Keep the streak going':'Ready for your first practice?'}</div><div class="hm-s">${nPap} paper${nPap===1?'':'s'} · ${atts.length} attempt${atts.length===1?'':'s'}${due?' · quick revision keeps them fresh':''}</div></div><div class="hm-ha">${due?`<button class="btn pri" data-act="nbstart" data-set="due">${ic('play')} Revise now</button>`:`<button class="btn pri" data-act="practice">${ic('bolt')} Start DPP</button>`}${due?'<button class="btn" data-act="practice">DPP</button>':''}</div>`}</section></div>
   <section class="hm-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
+  ${updatesHtml()}
   <h2 class="hm-h">Your papers</h2>
   <div class="hm-cats">${['full','sectional','topic','drill'].map(c=>{
     const ps=PAPS().filter(p=>paperCat(p)===c),as=atts.filter(x=>attCat(x)===c),avg=as.length?Math.round(as.reduce((s,x)=>s+(x.max?x.score/x.max*100:0),0)/as.length):null;
@@ -1917,6 +1918,52 @@ function renderHub(){
    return `<button class="xh-card" style="--tile:var(${E.tint})" data-act="pickexam" data-x="${id}"><span class="xh-top"><span class="xh-name">${esc(E.name)}</span><span class="xh-go">Open ${ic('play')}</span></span><span class="xh-full">${esc(E.full)}</span><span class="xh-field">${esc(E.field)}</span><span class="xh-pat">${esc(E.pattern)}</span><span class="xh-mk">${esc(E.marking)}</span><span class="xh-st"><b>${st.ps}</b> paper${st.ps===1?'':'s'} · <b>${st.as}</b> attempt${st.as===1?'':'s'}${st.avg!=null?` · avg <b>${st.avg}%</b>`:''}</span></button>`}).join('')}</div>
   </div>`;
 }
+
+/* ---------- updates block: PSU openings (GATE) and seat matrix (MBA), refreshed from the repo feed ---------- */
+const FEED_URL='https://raw.githubusercontent.com/drowsysorcerer69/CAT-mock-desk/main/feed.json';
+const FEED0={"v":1,"updated":"2026-12-10","gate":{"title":"PSU openings through GATE","note":"Very few PSUs name Biotechnology (BT) directly. BIS lists Bio-Technology; the others below list Chemical or Chemistry, so read each advertisement to see whether BT is accepted. Dates are from the source page and can change.","src":"https://engineering.careers360.com/articles/psu-recruitment-through-gate","items":[{"org":"BIS","post":"Scientist / technical posts","disc":"Bio-Technology, Chemical, Food Technology","bt":true,"status":"To be notified","dates":""},{"org":"BARC","post":"Scientific Officer (GATE route)","disc":"Chemical Engineering","bt":false,"status":"Announced","dates":"15 Dec 2026 to 12 Jan 2027"},{"org":"GAIL","post":"Executive Trainee","disc":"Chemical","bt":false,"status":"Announced","dates":"17 Feb to 18 Mar 2027"},{"org":"NPCIL","post":"Executive Trainee (330 posts)","disc":"Chemical","bt":false,"status":"Announced","dates":"April 2027"},{"org":"DRDO","post":"Scientist / RA","disc":"Chemical Engg, Chemistry, Physics","bt":false,"status":"Announced","dates":"June 2027"},{"org":"THDC","post":"Executive Trainee","disc":"Chemistry","bt":false,"status":"Announced","dates":"To be notified"},{"org":"IOCL","post":"Engineer / Officer","disc":"Chemical","bt":false,"status":"To be notified","dates":""},{"org":"ONGC","post":"Graduate Trainee","disc":"Chemical, PG in Chemistry","bt":false,"status":"To be notified","dates":""},{"org":"EIL","post":"Graduate Engineer Trainee","disc":"Chemical","bt":false,"status":"To be notified","dates":""},{"org":"MRPL","post":"Engineer","disc":"Chemical","bt":false,"status":"To be notified","dates":""},{"org":"HURL","post":"Engineer","disc":"Chemical","bt":false,"status":"To be notified","dates":""}]},"seats":{"CAT":{"title":"IIM seat matrix (estimated)","note":"Estimates from a secondary source, not official IIM announcements. PwD (5%) is a horizontal quota inside these categories, so it is not a separate column. Confirm in each IIM's brochure.","src":"https://www.selfstudys.com/update/cat-2026-iim-seat-matrix-released-check-institute-wise-and-category-wise-seat-details","rows":[["IIM Ahmedabad",189,20,103,57,30,399],["IIM Bangalore",201,50,138,77,39,505],["IIM Calcutta",233,9,130,72,35,479],["IIM Lucknow",236,58,157,87,44,582],["IIM Kozhikode",219,30,129,67,41,486],["IIM Indore",197,49,132,73,37,488],["IIM Mumbai",122,32,86,44,23,307],["IIM Shillong",264,42,0,63,22,391],["IIM Udaipur",141,36,111,44,23,355],["IIM Raipur",135,36,93,47,19,330],["IIM Tiruchirappalli",192,53,132,75,37,489],["IIM Ranchi",69,17,46,25,13,170],["IIM Rohtak",142,35,94,52,26,349],["IIM Kashipur",144,29,76,40,20,309],["IIM Nagpur",120,34,92,51,26,323],["IIM Visakhapatnam",140,37,93,51,26,347],["IIM Amritsar",93,27,71,55,14,260],["IIM Bodh Gaya",73,18,49,27,13,180],["IIM Jammu",123,30,77,40,20,290],["IIM Sambalpur",116,37,84,46,25,308],["IIM Sirmaur",69,17,46,25,13,170],["IIM Guwahati",28,7,19,11,5,70]]}}};
+let FEEDX=null;
+function feedNow(){if(FEEDX)return FEEDX;let c=null;try{c=JSON.parse(localStorage.getItem('cmd.feed')||'null')}catch(e){}
+  FEEDX=(c&&c.v&&String(c.updated)>=String(FEED0.updated))?c:FEED0;return FEEDX}
+async function feedFetch(force){
+  let t=0;try{t=+localStorage.getItem('cmd.feed.t')||0}catch(e){}
+  if(!force&&Date.now()-t<12*36e5)return false;
+  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),7000);
+    const r=await fetch(FEED_URL+'?t='+Date.now(),{cache:'no-store',signal:ac.signal});clearTimeout(tm);
+    if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||!j.v)throw new Error('bad feed');
+    try{localStorage.setItem('cmd.feed.t',String(Date.now()));localStorage.setItem('cmd.feed',JSON.stringify(j))}catch(e){}
+    const ch=!FEEDX||JSON.stringify(FEEDX)!==JSON.stringify(j);FEEDX=(String(j.updated)>=String(FEED0.updated))?j:FEED0;return ch}
+  catch(e){return false}}
+function updatesHtml(){
+  const F=feedNow(),id=EXC().id;let h='';
+  if(id==='GATE'&&F.gate){const g=F.gate,bt=g.items.filter(i=>i.bt),ot=g.items.filter(i=>!i.bt);
+    const li=i=>`<div class="up-i"><div class="up-t"><b>${esc(i.org)}</b> <span class="chip ${i.bt?'on':''}">${esc(i.status)}</span></div><div class="up-s">${esc(i.post)} · ${esc(i.disc)}${i.dates?' · <b>'+esc(i.dates)+'</b>':''}</div></div>`;
+    h=`<div class="up-n">${esc(g.note)}</div>${bt.length?`<h3 class="up-h">Lists Biotechnology</h3>${bt.map(li).join('')}`:''}<h3 class="up-h">Other GATE-based PSU openings (check BT eligibility)</h3>${ot.map(li).join('')}<div class="up-f"><a href="${esc(g.src)}" target="_blank" rel="noopener">Source</a></div>`;
+    return updPanel(g.title,g.items.length+' PSUs',h,F)}
+  const S=F.seats&&F.seats[id];
+  if(S){const rows=S.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td><b>${r[6]}</b></td></tr>`).join('');
+    h=`<div class="up-n">${esc(S.note)}</div><div class="tablewrap"><table class="hist up-tb"><thead><tr><th>Institute</th><th>Gen</th><th>EWS</th><th>NC-OBC</th><th>SC</th><th>ST</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div><div class="up-f"><a href="${esc(S.src)}" target="_blank" rel="noopener">Source</a></div>`;
+    return updPanel(S.title,S.rows.length+' institutes',h,F)}
+  return '';
+}
+function updPanel(title,count,body,F){return `<details class="panel up" id="updpanel" style="margin-top:14px"><summary><span class="up-ti">${esc(title)}</span><span class="chip">${esc(count)}</span><span class="sub up-d">updated ${esc(F.updated)}</span></summary>${body}<div class="row" style="margin-top:8px"><button class="btn sm" data-act="feedref">Refresh now</button><span class="sub up-st" style="font-size:12px"></span></div></details>`}
+acts.feedref=async t=>{const st=t.parentNode.querySelector('.up-st');if(st)st.textContent='Checking…';
+  const ch=await feedFetch(true);if(V.view==='home'&&EXID){const o=document.getElementById('updpanel')&&document.getElementById('updpanel').open;renderHome();const n=document.getElementById('updpanel');if(n&&o)n.open=true}
+  const s2=document.querySelector('#updpanel .up-st');if(s2)s2.textContent=ch?'Updated.':'Already up to date, or the feed could not be reached.'};
+{const st=document.createElement('style');st.textContent=`
+.up>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;list-style:none;font-weight:600}
+.up>summary::-webkit-details-marker{display:none}
+.up-ti{font:600 17px var(--f-ui)}.up-d{margin-left:auto;font-size:12px}
+.up-n{margin:10px 0;padding:10px 14px;border-radius:14px;background:var(--warn-soft);font-size:12.5px;line-height:1.5}
+.up-h{font:600 12px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:12px 0 6px}
+.up-i{padding:8px 12px;border-radius:14px;background:var(--surface2);margin-bottom:6px}
+.up-t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.up-s{font-size:13px;color:var(--ink2);margin-top:2px}
+.up-f{margin-top:8px;font-size:12.5px}
+.up-tb td,.up-tb th{white-space:nowrap}
+`;document.head.appendChild(st)}
+setTimeout(()=>{feedFetch(false).then(ch=>{if(ch&&EXID&&V.view==='home'&&!document.querySelector('details[open]'))renderHome()})},2500);
+
 acts.pickexam=t=>{useExam(t.dataset.x);go('home',{msg:null})};
 acts.hub=()=>{EXID=null;go('home',{msg:null})};
 IC.back='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z';
@@ -4964,7 +5011,9 @@ body.ps-on #app .prow,body.ps-on #app .paper{cursor:pointer}
 /* ===== star (bookmark) any question in an analysis; the home screen star opens all starred questions ===== */
 const starDoc=()=>store.notes.find(n=>n.id==='starstate');
 const starMap=()=>(starDoc()||{}).map||{};
-function starCount(){try{return Object.keys(starMap()).length}catch(e){return 0}}
+const starExamIdx=()=>{const m={};store.attempts.forEach(B=>{if(B.virtual)return;const e=attExam(B),PB=attPaper(B);B.qs.forEach(x=>{const q=PB&&PB.questions[x.n-1];m[(q&&q.srcKey)||(B.paperId+':'+x.id)]=e})});return m};
+function starsOfExam(){const map=starMap(),idx=starExamIdx(),e=EXC().id,o={};Object.keys(map).forEach(k=>{const ex=idx[k]||(map[k]&&map[k].exam)||'CAT';if(ex===e)o[k]=map[k]});return o}
+function starCount(){try{return Object.keys(starsOfExam()).length}catch(e){return 0}}
 function starKey(A,x){
   if(A.virtual){const o=store.attempts.find(a=>a.id===x.aid);return o?starKey(o,{n:x.on,id:x.src}):A.id+':'+x.id}
   const PB=store.papers.find(p=>p.id===A.paperId),q=PB&&PB.questions[x.n-1];
@@ -4972,7 +5021,7 @@ function starKey(A,x){
 }
 function starSet(key,on){
   let d=starDoc();if(!d)d={id:'starstate',kind:'note',type:'starstate',created:Date.now(),map:{}};
-  if(on)d.map[key]={at:Date.now()};else delete d.map[key];
+  if(on)d.map[key]={at:Date.now(),exam:EXID||'CAT'};else delete d.map[key];
   store.save(d);
 }
 const STARS={all:[],missing:0,f:{topic:'all',sub:'all'}};
@@ -5040,7 +5089,7 @@ document.addEventListener('click',e=>{
   },true);
   Object.assign(acts,{
     starred(){
-      const map=starMap(),seen=new Set(),all=[];
+      const map=starsOfExam(),seen=new Set(),all=[];
       [...ATTS()].filter(B=>!B.virtual).sort((a,b)=>b.date-a.date).forEach(B=>{
         const PB=attPaper(B);
         B.qs.forEach(x=>{const k=starKey(B,x);if(!map[k]||seen.has(k))return;seen.add(k);all.push({B,PB,x})});
