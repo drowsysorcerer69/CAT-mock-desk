@@ -15,7 +15,7 @@ document.getElementById('bfx').onclick=function(){try{localStorage.removeItem('o
 },4500)})();
 </script>
 <!-- CAT Mock Desk -->
-<meta name="app-build" content="2026-12-10.90">
+<meta name="app-build" content="2026-12-10.91">
 <script>(function(){try{var L=function(m){try{var a=JSON.parse(localStorage.getItem('upd.log')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('upd.log',JSON.stringify(a.slice(-16)))}catch(e){}};
 var cmp=function(a,b){var f=function(x){return String(x).split(/[-.]/).map(Number)},p=f(a),q=f(b);for(var i=0;i<4;i++){if((p[i]||0)!==(q[i]||0))return(p[i]||0)>(q[i]||0)?1:-1}return 0};
 var LZ=window.__lz=window.__lz||{enc:function(s){var b=new TextEncoder().encode(s),o=[],m=new Map(),n=257,w=b[0];for(var i=1;i<b.length;i++){var c=b[i],k=w*256+c,v=m.get(k);if(v!==undefined)w=v;else{o.push(w+32);if(n<32768)m.set(k,n++);else{o.push(288);m.clear();n=257}w=c}}o.push(w+32);var r='';for(i=0;i<o.length;i+=8192)r+=String.fromCharCode.apply(null,o.slice(i,i+8192));return r},dec:function(s){var P=[],S=[],n=257,pv=-1,out=new Uint8Array(1<<20),L=0,t=[];function put(x){if(L>=out.length){var q=new Uint8Array(out.length*2);q.set(out);out=q}out[L++]=x}function ex(c){t.length=0;while(c>=257){t.push(S[c]);c=P[c]}t.push(c);return t}for(var i=0;i<s.length;i++){var c=s.charCodeAt(i)-32;if(c===256){n=257;pv=-1;continue}if(pv===-1){put(c);pv=c;continue}var e,f;if(c<n){e=ex(c);f=e[e.length-1]}else{e=ex(pv);f=e[e.length-1];e.unshift(f)}for(var j=e.length-1;j>=0;j--)put(e[j]);if(n<32768){P[n]=pv;S[n]=f;n++}pv=c}return new TextDecoder().decode(out.subarray(0,L))}};
@@ -1333,24 +1333,17 @@ function renderExamHome(){
   if(lk==='editorial'){
     app.innerHTML=`<div class="ed-shell">
       <header class="ed-nav"><div class="ed-nav-in">
-        <div class="ed-brand-grp"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} Exams</button><span class="ed-logo">M</span><b class="ed-title">Mock Desk</b><span class="chip on">${esc(EXC().name)}</span></div>
+        <div class="ed-brand-grp"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} All exams</button><span class="ed-logo">M</span><b class="ed-title">Mock Desk</b><span class="chip on">${esc(EXC().name)}</span></div>
         <div class="ed-nav-r"><div class="ed-exlist">${EXORDER.map(id=>`<button type="button" class="ed-ex${id===EXC().id?' on':''}" data-act="pickexam" data-x="${id}">${esc(EXAMS[id].name)}</button>`).join('')}</div><div class="hm-tools">${homeToolsHtml(inprog,due,atts)}</div></div>
       </div></header>
       <div class="wrap hm ed-wrap">
         <div class="ed-mast"><div><div class="ed-kicker">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"><div class="ed-pat">${esc(EXC().full)} · ${esc(EXC().pattern)}</div></div></div>
-        <section class="hm-hero ed-hero">${homeHeroHtml(inprog,sess,due,atts,nPap)}</section>
-        <div class="ed-cols">
-          <div class="ed-main">
-            <h2 class="hm-h">Your papers</h2>
-            <div class="hm-cats ed-cats">${homeCatsHtml(atts,'editorial')}</div>
-            ${updatesHtml()}
-            ${subjPanel}
-          </div>
-          <aside class="ed-rail">
-            ${homeAddCard()}
-            <div class="panel ed-qbox"><h3>Quick Study</h3><div class="ed-qlist">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q ed-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span><span class="ed-arr">→</span></button>`).join('')}</div></div>
-          </aside>
-        </div>
+        <div class="hm-top">${homeAddCard()}<section class="hm-hero ed-hero">${homeHeroHtml(inprog,sess,due,atts,nPap)}</section></div>
+        <section class="hm-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
+        ${updatesHtml()}
+        <h2 class="hm-h">Your papers</h2>
+        <div class="hm-cats">${homeCatsHtml(atts,'editorial')}</div>
+        ${subjPanel}
         ${footerHtml()}
       </div></div>`;
   }else if(lk==='tactile'){
@@ -1360,15 +1353,13 @@ function renderExamHome(){
         <div class="hm-tools">${homeToolsHtml(inprog,due,atts)}</div>
       </header>
       <div class="hm-head tac-greet"><div class="hm-hi"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div></div>
-      <section class="hm-hero tac-hero"><div class="tac-orb" aria-hidden="true"></div>${homeHeroHtml(inprog,sess,due,atts,nPap)}</section>
+      <div class="hm-top">${homeAddCard()}<section class="hm-hero tac-hero"><div class="tac-orb" aria-hidden="true"></div>${homeHeroHtml(inprog,sess,due,atts,nPap)}</section></div>
       <section class="hm-quick tac-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q tac-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
-      <div class="tac-split">
-        <div class="tac-left"><h2 class="hm-h">Your papers</h2><div class="hm-cats tac-cats">${homeCatsHtml(atts,'tactile')}</div></div>
-        <div class="tac-right">${homeAddCard()}</div>
-      </div>
       ${updatesHtml()}
+      <h2 class="hm-h">Your papers</h2>
+      <div class="hm-cats">${homeCatsHtml(atts,'tactile')}</div>
       <div class="tac-bot">
-        <div class="panel tac-subj"><h2>Subject progress</h2><div class="sub" style="margin-bottom:10px;font-size:12.5px">Score as % of marks available.</div>${subjBody}</div>
+        <div class="panel tac-subj"><h2>Subject progress</h2><div class="sub" style="margin-bottom:10px;font-size:12.5px">Score as % of marks available. ${matchMedia('(pointer:coarse)').matches?'Tap':'Click'} a graph to zoom.</div>${subjBody}</div>
         <div class="panel tac-histcard"><div><span class="chip on">History</span><h3>Recent Attempts</h3><p class="sub" style="font-size:12.5px">${atts.length} attempt${atts.length===1?'':'s'} logged · ${due} mistake${due===1?'':'s'} due for spaced revision.</p></div><button class="btn pri" data-act="histopen" style="margin-top:12px">Open History →</button></div>
       </div>
       ${footerHtml()}</div>`;
@@ -1379,7 +1370,11 @@ function renderExamHome(){
         <div class="hm-tools">${homeToolsHtml(inprog,due,atts)}</div>
       </div>
       <div class="hm-head lum-greet"><div class="hm-hi"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div></div>
-      <section class="hm-hero lum-hero">${homeHeroHtml(inprog,sess,due,atts,nPap)}</section>
+      <div class="hm-top">${homeAddCard()}<section class="hm-hero lum-hero">${homeHeroHtml(inprog,sess,due,atts,nPap)}</section></div>
+      <section class="hm-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
+      ${updatesHtml()}
+      <h2 class="hm-h">Your papers</h2>
+      <div class="hm-cats lum-cats">${homeCatsHtml(atts)}</div>
       <div class="lum-bento">
         <div class="panel lum-kpi">
           <div class="lum-khead"><span>Overall Snapshot</span><span class="chip on">${esc(EXC().name)}</span></div>
@@ -1387,15 +1382,8 @@ function renderExamHome(){
           <div class="sub" style="font-size:12.5px">${avgAll!=null?'Average score across '+atts.length+' attempt'+(atts.length===1?'':'s'):nPap+' paper'+(nPap===1?'':'s')+' ready to attempt'}</div>
           <div class="lum-kmeta"><span><b>${nPap}</b> papers</span><span><b>${atts.length}</b> attempts</span><span><b>${due}</b> due</span><span><b>${SC()}</b> starred</span></div>
         </div>
-        <div class="panel lum-subj"><h2>Subject progress</h2><div class="sub" style="margin-bottom:10px;font-size:12.5px">Score as a percentage of marks available. ${matchMedia('(pointer:coarse)').matches?'Tap':'Click'} a graph to zoom.</div>${subjBody}</div>
+        <div class="panel lum-subj"><h2>Subject progress</h2><div class="sub" style="margin-bottom:10px;font-size:12.5px">Score as a percentage of marks available, from full syllabus and sectional mocks. ${matchMedia('(pointer:coarse)').matches?'Tap':'Click'} a graph to zoom.</div>${subjBody}</div>
       </div>
-      <h2 class="hm-h">Your papers</h2>
-      <div class="hm-cats lum-cats">${homeCatsHtml(atts)}</div>
-      <div class="lum-lower">
-        <section class="hm-quick lum-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
-        ${homeAddCard()}
-      </div>
-      ${updatesHtml()}
       ${footerHtml()}
     </div>`;
   }else if(lk==='ai-native'){
@@ -1406,23 +1394,14 @@ function renderExamHome(){
       </header>
       <div class="ai-sec">
         <div class="ai-chips"><span class="chip">${nPap} papers</span><span class="chip">${atts.length} attempts</span><span class="chip">${due} mistakes due</span><span class="chip">${SC()} starred</span></div>
-        <div class="ai-brief">
-          <div class="hm-hero ai-hero"><div class="hm-hi" style="margin-bottom:6px"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div>${homeHeroHtml(inprog,sess,due,atts,nPap)}</div>
-          <div class="ai-approve">
-            <div class="ai-ak">RECOMMENDED NEXT</div>
-            <div class="ai-at">${due?`Revise ${due} due mistake${due===1?'':'s'} or run a 20-min DPP`:'Start a daily practice set or inspect weak areas'}</div>
-            <p class="sub" style="font-size:12.5px;margin:4px 0 12px">Focuses on highest marks lost across recent attempts.</p>
-            <div class="row"><button class="btn pri sm" data-act="${due?'nbstart':'practice'}" ${due?'data-set="due"':''}>Start now</button><button class="btn sm" data-act="weak">Weak areas</button></div>
-          </div>
-        </div>
+        <div class="hm-hi" style="margin-bottom:10px"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div>
+        <div class="hm-top">${homeAddCard()}<section class="hm-hero ai-hero">${homeHeroHtml(inprog,sess,due,atts,nPap)}</section></div>
       </div>
       <div class="ai-sec">
-        <div class="ai-sh"><span>Quick actions &amp; import</span></div>
-        <section class="hm-quick ai-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
-        <div style="margin-top:12px">${homeAddCard()}</div>
+        <section class="hm-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
       </div>
-      <div class="ai-sec"><div class="ai-sh"><span>Your papers</span></div><div class="hm-cats">${homeCatsHtml(atts)}</div></div>
       ${updatesHtml()}
+      <div class="ai-sec"><div class="ai-sh"><span>Your papers</span></div><div class="hm-cats">${homeCatsHtml(atts)}</div></div>
       <div class="ai-sec">${subjPanel}</div>
       ${footerHtml()}
     </div></div>`;
@@ -5487,6 +5466,11 @@ body:not(.exam-on) .msel>summary.nbsel.on{border-color:var(--accent);background:
 .zoomscroll{background:var(--surface-solid,var(--surface))!important}
 .ed-nav:has(details.more[open]),.tac-bar:has(details.more[open]),.lum-top:has(details.more[open]),.ai-bar:has(details.more[open]),.wrap>*:has(details.more[open]){position:relative;z-index:160!important}
 .more .menu{background:var(--surface-solid,var(--surface))!important;z-index:170!important}
+body:not(.exam-on) .btn:has(>svg.ic),[data-act="hub"]{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1}
+body:not(.exam-on) .btn>svg.ic,[data-act="hub"] svg.ic{width:18px;height:18px;flex:none;display:block}
+body:has(.hm-add[open]:not(.closing)) .hm-top>.hm-hero{border-width:0!important;padding:0!important;margin:0!important;max-height:0!important;box-shadow:none!important}
+body:has(.hm-add[open]:not(.closing)) .hm-alert{width:44px!important;margin-right:0!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+body:has(.hm-add[open]:not(.closing)) .hm-alert>*{visibility:visible!important}
 
 /* ===== Look 1: Editorial Paper & Ink (shadcn/ui + Base UI) ===== */
 :root[data-look="editorial"] body:not(.exam-on){
