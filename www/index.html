@@ -15,7 +15,7 @@ document.getElementById('bfx').onclick=function(){try{localStorage.removeItem('o
 },4500)})();
 </script>
 <!-- CAT Mock Desk -->
-<meta name="app-build" content="2026-12-10.92">
+<meta name="app-build" content="2026-12-10.93">
 <script>(function(){try{var L=function(m){try{var a=JSON.parse(localStorage.getItem('upd.log')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('upd.log',JSON.stringify(a.slice(-16)))}catch(e){}};
 var cmp=function(a,b){var f=function(x){return String(x).split(/[-.]/).map(Number)},p=f(a),q=f(b);for(var i=0;i<4;i++){if((p[i]||0)!==(q[i]||0))return(p[i]||0)>(q[i]||0)?1:-1}return 0};
 var LZ=window.__lz=window.__lz||{enc:function(s){var b=new TextEncoder().encode(s),o=[],m=new Map(),n=257,w=b[0];for(var i=1;i<b.length;i++){var c=b[i],k=w*256+c,v=m.get(k);if(v!==undefined)w=v;else{o.push(w+32);if(n<32768)m.set(k,n++);else{o.push(288);m.clear();n=257}w=c}}o.push(w+32);var r='';for(i=0;i<o.length;i+=8192)r+=String.fromCharCode.apply(null,o.slice(i,i+8192));return r},dec:function(s){var P=[],S=[],n=257,pv=-1,out=new Uint8Array(1<<20),L=0,t=[];function put(x){if(L>=out.length){var q=new Uint8Array(out.length*2);q.set(out);out=q}out[L++]=x}function ex(c){t.length=0;while(c>=257){t.push(S[c]);c=P[c]}t.push(c);return t}for(var i=0;i<s.length;i++){var c=s.charCodeAt(i)-32;if(c===256){n=257;pv=-1;continue}if(pv===-1){put(c);pv=c;continue}var e,f;if(c<n){e=ex(c);f=e[e.length-1]}else{e=ex(pv);f=e[e.length-1];e.unshift(f)}for(var j=e.length-1;j>=0;j--)put(e[j]);if(n<32768){P[n]=pv;S[n]=f;n++}pv=c}return new TextDecoder().decode(out.subarray(0,L))}};
@@ -3371,10 +3371,18 @@ const VALID_LOOKS=new Set(['material','editorial','luminous']);
 const THEME_PRESETS=['#0B57D0','#6750A4','#B3261E','#C2185B','#00796B','#2E7D32','#F57C00','#6D4C41','#00838F','#455A64'];
 let THEME_MEM=null;function getTheme(){return Object.assign({},LS.get('cmd.theme')||THEME_MEM||{})}function setTheme(T){THEME_MEM=T;LS.set('cmd.theme',T)}
 function hexToHsl(h){h=(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);if(!(h.length===6)||isNaN(n))return[217,90,40];let r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let H=0,S=0;const L=(mx+mn)/2;if(d){S=d/(1-Math.abs(2*L-1));H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H=Math.round((H*60+360)%360)}return[H,Math.round(S*100),Math.round(L*100)]}
-function themeCss(hex){
+function themeCss(hex,lk){
   const [h,s0]=hexToHsl(hex),gray=s0<8,S=gray?0:Math.max(45,Math.min(s0,90)),H=h;
   const L={bg:`hsl(${H} ${gray?0:45}% 97%)`,s2:`hsl(${H} ${gray?0:40}% 94%)`,line:`hsl(${H} ${gray?0:25}% 87%)`,acc:`hsl(${H} ${S}% 38%)`,soft:`hsl(${H} ${gray?0:75}% 91%)`,g1:`hsl(${H} ${gray?0:80}% 93%)`,g2:`hsl(${(H+50)%360} ${gray?0:70}% 94%)`};
-  const D={bg:`hsl(${H} ${gray?0:18}% 8%)`,sf:`hsl(${H} ${gray?0:15}% 12%)`,s2:`hsl(${H} ${gray?0:15}% 17%)`,line:`hsl(${H} ${gray?0:12}% 27%)`,acc:`hsl(${H} ${Math.max(S,60)}% 80%)`,ink:`hsl(${H} 60% 14%)`,soft:`hsl(${H} ${gray?0:40}% 24%)`,g1:`hsl(${H} ${gray?0:45}% 14%)`,g2:`hsl(${(H+50)%360} ${gray?0:40}% 14%)`};
+  const D={bg:`hsl(${H} ${gray?0:18}% 8%)`,sf:`hsl(${H} ${gray?0:15}% 12%)`,s2:`hsl(${H} ${gray?0:15}% 17%)`,line:`hsl(${H} ${gray?0:12}% 27%)`,acc:`hsl(${H} ${Math.max(S,60)}% 72%)`,ink:`hsl(${H} 60% 12%)`,soft:`hsl(${H} ${gray?0:45}% 24%)`,g1:`hsl(${H} ${gray?0:45}% 14%)`,g2:`hsl(${(H+50)%360} ${gray?0:40}% 14%)`};
+  if(lk==='editorial'||lk==='luminous'){
+    const al=`--accent:${L.acc};--accent-ink:#fff;--accent-soft:${L.soft}`;
+    const ad=`--accent:${D.acc};--accent-ink:${D.ink};--accent-soft:${D.soft}`;
+    if(lk==='luminous'){
+      return `:root[data-look="luminous"] body:not(.exam-on){${ad}}:root[data-look="luminous"][data-theme="light"] body:not(.exam-on){${al}}`;
+    }
+    return `:root[data-look="editorial"] body:not(.exam-on){${al}}@media(prefers-color-scheme:dark){:root[data-look="editorial"]:not([data-theme="light"]) body:not(.exam-on){${ad}}}:root[data-look="editorial"][data-theme="dark"] body:not(.exam-on){${ad}}:root[data-look="editorial"][data-theme="light"] body:not(.exam-on){${al}}`;
+  }
   const light=`--bg:${L.bg};--surface:#fff;--surface2:${L.s2};--line:${L.line};--accent:${L.acc};--accent-ink:#fff;--accent-soft:${L.soft};background:radial-gradient(1000px 500px at 10% -10%,${L.g1} 0,transparent 60%),radial-gradient(800px 400px at 100% 0,${L.g2} 0,transparent 55%),${L.bg}`;
   const dark=`--bg:${D.bg};--surface:${D.sf};--surface2:${D.s2};--line:${D.line};--accent:${D.acc};--accent-ink:${D.ink};--accent-soft:${D.soft};background:radial-gradient(1000px 500px at 10% -10%,${D.g1} 0,transparent 60%),radial-gradient(800px 400px at 100% 0,${D.g2} 0,transparent 55%),${D.bg}`;
   return `body:not(.exam-on){${light}}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body:not(.exam-on){${dark}}}:root[data-theme="dark"] body:not(.exam-on){${dark}}:root[data-theme="light"] body:not(.exam-on){${light}}body:not(.exam-on) .brand::before{background:linear-gradient(135deg,var(--accent),var(--accent-soft))}`;
@@ -3383,28 +3391,39 @@ function applyTheme(){
   const T=getTheme(),lk=VALID_LOOKS.has(T.look)?T.look:'material';let st=document.getElementById('themecss');
   if(T.mode==='light'||T.mode==='dark')document.documentElement.setAttribute('data-theme',T.mode);else document.documentElement.removeAttribute('data-theme');
   if(lk&&lk!=='material')document.documentElement.setAttribute('data-look',lk);else document.documentElement.removeAttribute('data-look');
-  if(lk!=='material'||!T.hex){if(st)st.remove();return}
-  if(!st){st=document.createElement('style');st.id='themecss';document.head.appendChild(st)}
-  st.textContent=themeCss(T.hex);
+  if(!T.hex){if(st)st.remove();return}
+  if(!st){st=document.createElement('style');st.id='themecss'}
+  (document.body||document.head).appendChild(st);
+  st.textContent=themeCss(T.hex,lk);
 }
 function themePanel(){
   const T=getTheme(),cur=(T.hex||'#0B57D0').toLowerCase(),m=T.mode||'auto',lk=VALID_LOOKS.has(T.look)?T.look:'material';
   return `<div class="stack" style="gap:18px">
    <div><div style="font-weight:600;margin-bottom:8px">App look</div><div class="lookgrid">${LOOK_PRESETS.map(p=>`<button type="button" class="lookcard${p.id===lk?' on':''}" data-act="setlook" data-l="${p.id}"><span class="looksw">${p.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="looktxt"><b>${esc(p.name)}</b><small>${esc(p.tag)}</small></span></button>`).join('')}</div></div>
-   <div><div style="font-weight:600;margin-bottom:8px">Material You colour${lk!=='material'?' <span class="sub" style="font-weight:400;font-size:12px">(switches back to Material You)</span>':''}</div><div class="swatches">${THEME_PRESETS.map(c=>`<button class="sw${c.toLowerCase()===cur&&T.hex?' on':''}" style="background:${c}" data-act="settheme" data-c="${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
-   <label class="row" style="gap:12px;align-items:center"><span style="font-weight:600">Any colour</span><input type="color" id="themepick" value="${cur}" style="width:56px;height:40px;border:0;background:none;padding:0;cursor:pointer"><span class="sub">choose from the full colour picker</span></label>
+   <div><div style="font-weight:600;margin-bottom:8px">Pick a colour</div><div class="swatches">${THEME_PRESETS.map(c=>`<button class="sw${c.toLowerCase()===cur&&T.hex?' on':''}" style="background:${c}" data-act="settheme" data-c="${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
+   <div class="row" style="gap:10px;align-items:center"><label class="row" style="gap:10px;align-items:center;cursor:pointer"><span style="font-weight:600">Any colour</span><input type="color" id="themepick" value="${cur}" style="width:56px;height:40px;border:0;background:none;padding:0;cursor:pointer"></label><input type="text" id="themehex" value="${T.hex?esc(cur):''}" placeholder="${cur}" maxlength="7" aria-label="Hex colour" class="cbin mono" style="width:94px;font-size:13px"><span class="sub">pick or type hex</span></div>
    <div><div style="font-weight:600;margin-bottom:8px">Mode</div><div class="seg">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button class="${m===k?'on':''}" data-act="thememode" data-v="${k}">${l}</button>`).join('')}</div></div>
    <div><button class="btn sm" data-act="settheme" data-c="">Reset to default</button></div></div>`;
+}
+function syncThemePickUi(hex){
+  const h=(hex||'').toLowerCase(),pk=document.getElementById('themepick'),hx=document.getElementById('themehex');
+  if(pk&&/^#[0-9a-f]{6}$/i.test(h))pk.value=h;
+  if(hx&&document.activeElement!==hx)hx.value=h;
+  document.querySelectorAll('#zoomov .sw').forEach(b=>b.classList.toggle('on',!!h&&b.dataset.c.toLowerCase()===h));
+}
+function applyPickedHex(v){
+  const m=String(v||'').trim().match(/^#?([0-9a-f]{6})$/i);if(!m)return;
+  const hex='#'+m[1].toLowerCase(),T=getTheme();T.hex=hex;setTheme(T);applyTheme();syncThemePickUi(hex);
 }
 Object.assign(acts,{
   theme(){openPanel('Theme & looks','Keep Material You or switch between Editorial and Luminous',themePanel())},
   setlook(t){const T=getTheme();T.look=VALID_LOOKS.has(t.dataset.l)?t.dataset.l:'material';setTheme(T);applyTheme();if(V.view!=='exam')render();openPanel('Theme & looks','Keep Material You or switch between Editorial and Luminous',themePanel())},
-  settheme(t){const T=getTheme(),prev=T.look||'material';T.hex=t.dataset.c||'';if(!T.hex)T.look='material';else if(T.look&&T.look!=='material')T.look='material';setTheme(T);applyTheme();if(prev!=='material'&&V.view!=='exam')render();openPanel('Theme & looks','Keep Material You or switch between Editorial and Luminous',themePanel())},
+  settheme(t){const T=getTheme();T.hex=t.dataset.c||'';setTheme(T);applyTheme();openPanel('Theme & looks','Keep Material You or switch between Editorial and Luminous',themePanel())},
   thememode(t){const T=getTheme();T.mode=t.dataset.v;setTheme(T);applyTheme();openPanel('Theme & looks','Keep Material You or switch between Editorial and Luminous',themePanel())}
 });
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#zoomov [data-act="wmopen"]');if(t)acts.wmopen()});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#zoomov [data-act="settheme"],#zoomov [data-act="thememode"],#zoomov [data-act="setlook"]');if(t)acts[t.dataset.act](t)});
-document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='themepick'){const T=getTheme(),prev=T.look||'material';T.hex=t.value;T.look='material';setTheme(T);applyTheme();if(prev!=='material'&&V.view!=='exam')render()}});
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(!t)return;if(t.id==='themepick'||t.id==='themehex')applyPickedHex(t.value)}));
 applyTheme();
 
 /* ---------- exam watermark (your CAT ID) ---------- */
@@ -5533,7 +5552,7 @@ body:has(.hm-add[open]:not(.closing)) .hm-alert>*{visibility:visible!important}
 .lum-kmeta b{color:var(--ink);font-family:var(--f-mono)}
 .lum-subj{margin-top:0!important}
 @media(max-width:760px){.lum-bento{grid-template-columns:minmax(0,1fr)}}
-:root[data-look="luminous"] body:not(.exam-on) .brand::before{border-radius:10px;background:linear-gradient(135deg,#38BDF8,#6366F1);box-shadow:0 0 18px rgba(56,189,248,.4)}
+:root[data-look="luminous"] body:not(.exam-on) .brand::before{border-radius:10px;background:linear-gradient(135deg,var(--accent),#6366F1);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 45%,transparent)}
 :root[data-look="luminous"] body:not(.exam-on) .panel,
 :root[data-look="luminous"] body:not(.exam-on) .wrap>.top,
 :root[data-look="luminous"] body:not(.exam-on) .hm-q,
@@ -5545,10 +5564,10 @@ body:has(.hm-add[open]:not(.closing)) .hm-alert>*{visibility:visible!important}
 :root[data-look="luminous"] body:not(.exam-on) .hm-ic,
 :root[data-look="luminous"] body:not(.exam-on) .zoombox{border:1px solid var(--line);border-radius:18px;background:var(--surface)}
 :root[data-look="luminous"] body:not(.exam-on) .hm-c .hm-ci{background:var(--tile)}
-:root[data-look="luminous"] body:not(.exam-on) .hm-hero{border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--accent-soft) 75%,var(--surface)));box-shadow:0 0 32px -12px rgba(56,189,248,.35)}
+:root[data-look="luminous"] body:not(.exam-on) .hm-hero{border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--accent-soft) 75%,var(--surface)));box-shadow:0 0 32px -12px color-mix(in srgb,var(--accent) 40%,transparent)}
 :root[data-look="luminous"] body:not(.exam-on) .hm-c:hover,
 :root[data-look="luminous"] body:not(.exam-on) .hm-q:hover,
 :root[data-look="luminous"] body:not(.exam-on) .xh-card:hover{border-color:color-mix(in srgb,var(--accent) 65%,var(--line))}
-:root[data-look="luminous"] body:not(.exam-on) .btn.pri{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 0 22px -4px rgba(56,189,248,.45)}
+:root[data-look="luminous"] body:not(.exam-on) .btn.pri{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 0 22px -4px color-mix(in srgb,var(--accent) 48%,transparent)}
 </style>
 
