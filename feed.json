@@ -1,0 +1,38 @@
+{
+ "v": 1,
+ "updated": "2026-12-10",
+ "gate": {
+  "title": "PSU openings through GATE",
+  "note": "Very few PSUs name Biotechnology (BT) directly. BIS lists Bio-Technology; the others below list Chemical or Chemistry, so read each advertisement to see whether BT is accepted. Dates are from the source page and can change.",
+  "src": "https://engineering.careers360.com/articles/psu-recruitment-through-gate",
+  "items": [
+   {"org": "BIS", "post": "Scientist / technical posts", "disc": "Bio-Technology, Chemical, Food Technology", "bt": true, "status": "To be notified", "dates": ""},
+   {"org": "BARC", "post": "Scientific Officer (GATE route)", "disc": "Chemical Engineering", "bt": false, "status": "Announced", "dates": "15 Dec 2026 to 12 Jan 2027"},
+   {"org": "GAIL", "post": "Executive Trainee", "disc": "Chemical", "bt": false, "status": "Announced", "dates": "17 Feb to 18 Mar 2027"},
+   {"org": "NPCIL", "post": "Executive Trainee (330 posts)", "disc": "Chemical", "bt": false, "status": "Announced", "dates": "April 2027"},
+   {"org": "DRDO", "post": "Scientist / RA", "disc": "Chemical Engg, Chemistry, Physics", "bt": false, "status": "Announced", "dates": "June 2027"},
+   {"org": "THDC", "post": "Executive Trainee", "disc": "Chemistry", "bt": false, "status": "Announced", "dates": "To be notified"},
+   {"org": "IOCL", "post": "Engineer / Officer", "disc": "Chemical", "bt": false, "status": "To be notified", "dates": ""},
+   {"org": "ONGC", "post": "Graduate Trainee", "disc": "Chemical, PG in Chemistry", "bt": false, "status": "To be notified", "dates": ""},
+   {"org": "EIL", "post": "Graduate Engineer Trainee", "disc": "Chemical", "bt": false, "status": "To be notified", "dates": ""},
+   {"org": "MRPL", "post": "Engineer", "disc": "Chemical", "bt": false, "status": "To be notified", "dates": ""},
+   {"org": "HURL", "post": "Engineer", "disc": "Chemical", "bt": false, "status": "To be notified", "dates": ""}
+  ]
+ },
+ "seats": {
+  "CAT": {
+   "title": "IIM seat matrix (estimated)",
+   "note": "Estimates from a secondary source, not official IIM announcements. PwD (5%) is a horizontal quota inside these categories, so it is not a separate column. Confirm in each IIM's brochure.",
+   "src": "https://www.selfstudys.com/update/cat-2026-iim-seat-matrix-released-check-institute-wise-and-category-wise-seat-details",
+   "rows": [
+    ["IIM Ahmedabad",189,20,103,57,30,399],["IIM Bangalore",201,50,138,77,39,505],["IIM Calcutta",233,9,130,72,35,479],
+    ["IIM Lucknow",236,58,157,87,44,582],["IIM Kozhikode",219,30,129,67,41,486],["IIM Indore",197,49,132,73,37,488],
+    ["IIM Mumbai",122,32,86,44,23,307],["IIM Shillong",264,42,0,63,22,391],["IIM Udaipur",141,36,111,44,23,355],
+    ["IIM Raipur",135,36,93,47,19,330],["IIM Tiruchirappalli",192,53,132,75,37,489],["IIM Ranchi",69,17,46,25,13,170],
+    ["IIM Rohtak",142,35,94,52,26,349],["IIM Kashipur",144,29,76,40,20,309],["IIM Nagpur",120,34,92,51,26,323],
+    ["IIM Visakhapatnam",140,37,93,51,26,347],["IIM Amritsar",93,27,71,55,14,260],["IIM Bodh Gaya",73,18,49,27,13,180],
+    ["IIM Jammu",123,30,77,40,20,290],["IIM Sambalpur",116,37,84,46,25,308],["IIM Sirmaur",69,17,46,25,13,170],["IIM Guwahati",28,7,19,11,5,70]
+   ]
+  }
+ }
+}
