@@ -15,7 +15,7 @@ document.getElementById('bfx').onclick=function(){try{localStorage.removeItem('o
 },4500)})();
 </script>
 <!-- CAT Mock Desk -->
-<meta name="app-build" content="2026-12-10.89">
+<meta name="app-build" content="2026-12-10.90">
 <script>(function(){try{var L=function(m){try{var a=JSON.parse(localStorage.getItem('upd.log')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('upd.log',JSON.stringify(a.slice(-16)))}catch(e){}};
 var cmp=function(a,b){var f=function(x){return String(x).split(/[-.]/).map(Number)},p=f(a),q=f(b);for(var i=0;i<4;i++){if((p[i]||0)!==(q[i]||0))return(p[i]||0)>(q[i]||0)?1:-1}return 0};
 var LZ=window.__lz=window.__lz||{enc:function(s){var b=new TextEncoder().encode(s),o=[],m=new Map(),n=257,w=b[0];for(var i=1;i<b.length;i++){var c=b[i],k=w*256+c,v=m.get(k);if(v!==undefined)w=v;else{o.push(w+32);if(n<32768)m.set(k,n++);else{o.push(288);m.clear();n=257}w=c}}o.push(w+32);var r='';for(i=0;i<o.length;i+=8192)r+=String.fromCharCode.apply(null,o.slice(i,i+8192));return r},dec:function(s){var P=[],S=[],n=257,pv=-1,out=new Uint8Array(1<<20),L=0,t=[];function put(x){if(L>=out.length){var q=new Uint8Array(out.length*2);q.set(out);out=q}out[L++]=x}function ex(c){t.length=0;while(c>=257){t.push(S[c]);c=P[c]}t.push(c);return t}for(var i=0;i<s.length;i++){var c=s.charCodeAt(i)-32;if(c===256){n=257;pv=-1;continue}if(pv===-1){put(c);pv=c;continue}var e,f;if(c<n){e=ex(c);f=e[e.length-1]}else{e=ex(pv);f=e[e.length-1];e.unshift(f)}for(var j=e.length-1;j>=0;j--)put(e[j]);if(n<32768){P[n]=pv;S[n]=f;n++}pv=c}return new TextDecoder().decode(out.subarray(0,L))}};
@@ -1318,16 +1318,7 @@ function homeCatsHtml(atts,extra){
     return `<button class="hm-c" style="--tile:var(${CATS[c].tint})" data-act="opencat" data-c="${c}"><span class="hm-ci">${ic(ci)}</span><span class="hm-cn">${nm}</span><span class="hm-cs">${ps.length} paper${ps.length===1?'':'s'} · ${as.length} attempt${as.length===1?'':'s'}${avg!=null?` · avg ${avg}%`:''}</span></button>`;
   }).join('');
 }
-function lumDockHtml(isExamHome){
-  return `<nav class="lum-dock" aria-label="Quick dock">
-    <button type="button" data-act="hub" title="All exams">${ic('layers')}<span>Exams</span></button>
-    ${isExamHome?`<button type="button" data-act="practice" title="Start DPP">${ic('bolt')}<span>DPP</span></button>
-    <button type="button" data-act="notebook" title="Mistake notebook">${ic('warn')}<span>Mistakes</span></button>
-    <button type="button" data-act="weak" title="Weak areas">${ic('insights')}<span>Weak</span></button>
-    <button type="button" data-act="histopen" title="Attempt history">${ic('history')}<span>History</span></button>`:''}
-    <button type="button" data-act="theme" title="Theme & looks">${ic('topic')}<span>Looks</span></button>
-  </nav>`;
-}
+function lumDockHtml(){return ''}
 function renderExamHome(){
   const sess=LS.get('cmd.session');
   const papers=PAPS().filter(p=>!p.derived),sets=PAPS().filter(p=>p.derived),atts=ATTS();
@@ -1342,15 +1333,15 @@ function renderExamHome(){
   if(lk==='editorial'){
     app.innerHTML=`<div class="ed-shell">
       <header class="ed-nav"><div class="ed-nav-in">
-        <div class="ed-brand-grp"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} Exams</button><span class="ed-logo">C</span><b class="ed-title">Mock Desk</b><span class="chip on">${esc(EXC().name)}</span></div>
-        <div class="ed-nav-r"><div class="ed-exlist">${EXORDER.map(id=>`<button type="button" class="ed-ex${id===EXC().id?' on':''}" data-act="pickexam" data-x="${id}">${esc(EXAMS[id].name)}</button>`).join('')}</div><button class="btn sm" data-act="theme">Look: Editorial</button><div class="hm-tools">${homeToolsHtml(inprog,due,atts)}</div></div>
+        <div class="ed-brand-grp"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} Exams</button><span class="ed-logo">M</span><b class="ed-title">Mock Desk</b><span class="chip on">${esc(EXC().name)}</span></div>
+        <div class="ed-nav-r"><div class="ed-exlist">${EXORDER.map(id=>`<button type="button" class="ed-ex${id===EXC().id?' on':''}" data-act="pickexam" data-x="${id}">${esc(EXAMS[id].name)}</button>`).join('')}</div><div class="hm-tools">${homeToolsHtml(inprog,due,atts)}</div></div>
       </div></header>
       <div class="wrap hm ed-wrap">
-        <div class="ed-mast"><div><div class="ed-kicker">Candidate Workspace</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"><div class="ed-pat">${esc(EXC().full)} · ${esc(EXC().pattern)}</div></div></div>
+        <div class="ed-mast"><div><div class="ed-kicker">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"><div class="ed-pat">${esc(EXC().full)} · ${esc(EXC().pattern)}</div></div></div>
         <section class="hm-hero ed-hero">${homeHeroHtml(inprog,sess,due,atts,nPap)}</section>
         <div class="ed-cols">
           <div class="ed-main">
-            <h2 class="hm-h">Paper Library</h2>
+            <h2 class="hm-h">Your papers</h2>
             <div class="hm-cats ed-cats">${homeCatsHtml(atts,'editorial')}</div>
             ${updatesHtml()}
             ${subjPanel}
@@ -1365,10 +1356,10 @@ function renderExamHome(){
   }else if(lk==='tactile'){
     app.innerHTML=`<div class="wrap hm tac-wrap">
       <header class="tac-bar">
-        <div class="tac-bl"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} All</button><span class="tac-orb-sm" aria-hidden="true"></span><div><div class="tac-tt">Mock Desk</div><div class="tac-ts">${esc(EXC().name)} · Tactile Motion</div></div></div>
+        <div class="tac-bl"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} All exams</button><span class="tac-orb-sm" aria-hidden="true"></span><div><div class="tac-tt">Mock Desk</div><div class="tac-ts">${esc(EXC().full)}</div></div></div>
         <div class="hm-tools">${homeToolsHtml(inprog,due,atts)}</div>
       </header>
-      <div class="hm-head tac-greet"><div class="hm-hi"><div class="hm-hello">Welcome back,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div><button class="btn sm" data-act="theme">Look: Tactile</button></div>
+      <div class="hm-head tac-greet"><div class="hm-hi"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div></div>
       <section class="hm-hero tac-hero"><div class="tac-orb" aria-hidden="true"></div>${homeHeroHtml(inprog,sess,due,atts,nPap)}</section>
       <section class="hm-quick tac-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q tac-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
       <div class="tac-split">
@@ -1378,27 +1369,27 @@ function renderExamHome(){
       ${updatesHtml()}
       <div class="tac-bot">
         <div class="panel tac-subj"><h2>Subject progress</h2><div class="sub" style="margin-bottom:10px;font-size:12.5px">Score as % of marks available.</div>${subjBody}</div>
-        <div class="panel tac-histcard"><div><span class="chip on">Attempt Sheet</span><h3>Recent Mock History</h3><p class="sub" style="font-size:12.5px">${atts.length} attempt${atts.length===1?'':'s'} logged · ${due} mistake${due===1?'':'s'} due for spaced revision.</p></div><button class="btn pri" data-act="histopen" style="margin-top:12px">Open History Sheet →</button></div>
+        <div class="panel tac-histcard"><div><span class="chip on">History</span><h3>Recent Attempts</h3><p class="sub" style="font-size:12.5px">${atts.length} attempt${atts.length===1?'':'s'} logged · ${due} mistake${due===1?'':'s'} due for spaced revision.</p></div><button class="btn pri" data-act="histopen" style="margin-top:12px">Open History →</button></div>
       </div>
       ${footerHtml()}</div>`;
   }else if(lk==='luminous'){
     app.innerHTML=`<div class="wrap hm lum-wrap">
       <div class="lum-top">
-        <div class="lum-tl"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} All exams</button><span class="lum-badge">${esc(EXC().name)} STUDIO</span></div>
+        <div class="lum-tl"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} All exams</button><span class="chip on">${esc(EXC().name)}</span></div>
         <div class="hm-tools">${homeToolsHtml(inprog,due,atts)}</div>
       </div>
-      <div class="hm-head lum-greet"><div class="hm-hi"><div class="hm-hello">Focus Session ·</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div><button class="btn sm" data-act="theme">Look: Luminous</button></div>
+      <div class="hm-head lum-greet"><div class="hm-hi"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div></div>
       <section class="hm-hero lum-hero">${homeHeroHtml(inprog,sess,due,atts,nPap)}</section>
       <div class="lum-bento">
         <div class="panel lum-kpi">
           <div class="lum-khead"><span>Overall Snapshot</span><span class="chip on">${esc(EXC().name)}</span></div>
-          <div class="lum-bignum">${avgAll!=null?avgAll+'%':'—'}</div>
-          <div class="sub" style="font-size:12.5px">${avgAll!=null?'Average score across '+atts.length+' attempt'+(atts.length===1?'':'s'):'Complete a mock to unlock avg %'}</div>
-          <div class="lum-kmeta"><span><b>${nPap}</b> papers</span><span><b>${due}</b> due</span><span><b>${SC()}</b> starred</span></div>
+          <div class="lum-bignum">${avgAll!=null?avgAll+'%':atts.length+' runs'}</div>
+          <div class="sub" style="font-size:12.5px">${avgAll!=null?'Average score across '+atts.length+' attempt'+(atts.length===1?'':'s'):nPap+' paper'+(nPap===1?'':'s')+' ready to attempt'}</div>
+          <div class="lum-kmeta"><span><b>${nPap}</b> papers</span><span><b>${atts.length}</b> attempts</span><span><b>${due}</b> due</span><span><b>${SC()}</b> starred</span></div>
         </div>
-        <div class="panel lum-subj"><h2>Subject velocity</h2><div class="sub" style="margin-bottom:10px;font-size:12.5px">Full syllabus &amp; sectional trend. Tap a chart to zoom.</div>${subjBody}</div>
+        <div class="panel lum-subj"><h2>Subject progress</h2><div class="sub" style="margin-bottom:10px;font-size:12.5px">Score as a percentage of marks available. ${matchMedia('(pointer:coarse)').matches?'Tap':'Click'} a graph to zoom.</div>${subjBody}</div>
       </div>
-      <h2 class="hm-h">Bento Paper Modules</h2>
+      <h2 class="hm-h">Your papers</h2>
       <div class="hm-cats lum-cats">${homeCatsHtml(atts)}</div>
       <div class="lum-lower">
         <section class="hm-quick lum-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
@@ -1406,31 +1397,31 @@ function renderExamHome(){
       </div>
       ${updatesHtml()}
       ${footerHtml()}
-    </div>${lumDockHtml(true)}`;
+    </div>`;
   }else if(lk==='ai-native'){
     app.innerHTML=`<div class="ai-frame"><div class="wrap hm ai-wrap">
       <header class="ai-bar">
-        <div class="ai-bl"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} Exams</button><span class="ai-dot" aria-hidden="true"></span><b>Mock Desk · Agentic</b><span class="chip on">${esc(EXC().name)}</span></div>
-        <div class="hm-tools"><button class="btn sm" data-act="theme">Look: AI-Native</button>${homeToolsHtml(inprog,due,atts)}</div>
+        <div class="ai-bl"><button class="btn sm" data-act="hub" aria-label="All exams">${ic('back')} All exams</button><span class="ai-dot" aria-hidden="true"></span><b>Mock Desk</b><span class="chip on">${esc(EXC().name)}</span></div>
+        <div class="hm-tools">${homeToolsHtml(inprog,due,atts)}</div>
       </header>
       <div class="ai-sec">
-        <div class="ai-chips"><span class="chip">${nPap} papers indexed</span><span class="chip">${atts.length} attempts logged</span><span class="chip">${due} spaced mistakes due</span><span class="chip">${SC()} starred</span></div>
+        <div class="ai-chips"><span class="chip">${nPap} papers</span><span class="chip">${atts.length} attempts</span><span class="chip">${due} mistakes due</span><span class="chip">${SC()} starred</span></div>
         <div class="ai-brief">
-          <div class="hm-hero ai-hero"><div class="hm-hi" style="margin-bottom:6px"><div class="hm-hello">Study brief for</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div>${homeHeroHtml(inprog,sess,due,atts,nPap)}</div>
+          <div class="hm-hero ai-hero"><div class="hm-hi" style="margin-bottom:6px"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Your name for ${esc(EXC().name)}" aria-label="Your name" maxlength="40"></div>${homeHeroHtml(inprog,sess,due,atts,nPap)}</div>
           <div class="ai-approve">
-            <div class="ai-ak">PROPOSED ACTION · STUDY AGENT</div>
-            <div class="ai-at">${due?`Revise ${due} due mistake${due===1?'':'s'} or run a 20-min DPP`:'Start a targeted weak-area check or DPP'}</div>
-            <p class="sub" style="font-size:12.5px;margin:4px 0 12px">Prioritizes highest marks lost across recent attempts.</p>
-            <div class="row"><button class="btn pri sm" data-act="${due?'nbstart':'practice'}" ${due?'data-set="due"':''}>Approve &amp; Start</button><button class="btn sm" data-act="weak">Inspect Weak Areas</button></div>
+            <div class="ai-ak">RECOMMENDED NEXT</div>
+            <div class="ai-at">${due?`Revise ${due} due mistake${due===1?'':'s'} or run a 20-min DPP`:'Start a daily practice set or inspect weak areas'}</div>
+            <p class="sub" style="font-size:12.5px;margin:4px 0 12px">Focuses on highest marks lost across recent attempts.</p>
+            <div class="row"><button class="btn pri sm" data-act="${due?'nbstart':'practice'}" ${due?'data-set="due"':''}>Start now</button><button class="btn sm" data-act="weak">Weak areas</button></div>
           </div>
         </div>
       </div>
       <div class="ai-sec">
-        <div class="ai-sh"><span>Quick Tools &amp; Import</span></div>
+        <div class="ai-sh"><span>Quick actions &amp; import</span></div>
         <section class="hm-quick ai-quick">${tiles.map(([act,i,n,d,b])=>`<button class="hm-q" data-act="${act}"><span class="hm-qi">${ic(i)}</span><span class="hm-qt"><b>${n}${b}</b><small>${d}</small></span></button>`).join('')}</section>
         <div style="margin-top:12px">${homeAddCard()}</div>
       </div>
-      <div class="ai-sec"><div class="ai-sh"><span>Paper Collections</span></div><div class="hm-cats">${homeCatsHtml(atts)}</div></div>
+      <div class="ai-sec"><div class="ai-sh"><span>Your papers</span></div><div class="hm-cats">${homeCatsHtml(atts)}</div></div>
       ${updatesHtml()}
       <div class="ai-sec">${subjPanel}</div>
       ${footerHtml()}
@@ -2049,24 +2040,24 @@ function renderHub(){
    return `<button class="xh-card" style="--tile:var(${E.tint})" data-act="pickexam" data-x="${id}"><span class="xh-top"><span class="xh-name">${esc(E.name)}</span><span class="xh-go">Open ${ic('play')}</span></span><span class="xh-full">${esc(E.full)}</span><span class="xh-field">${esc(E.field)}</span><span class="xh-pat">${esc(E.pattern)}</span><span class="xh-mk">${esc(E.marking)}</span><span class="xh-st"><b>${st.ps}</b> paper${st.ps===1?'':'s'} · <b>${st.as}</b> attempt${st.as===1?'':'s'}${st.avg!=null?` · avg <b>${st.avg}%</b>`:''}</span></button>`}).join('')}</div>`;
   if(lk==='editorial'){
     app.innerHTML=`<div class="ed-shell">
-      <header class="ed-nav"><div class="ed-nav-in"><div class="ed-brand-grp"><span class="ed-logo">C</span><b class="ed-title">Mock Desk</b><span class="chip">Editorial</span></div><div class="ed-nav-r"><button class="btn sm" data-act="theme">Look: Editorial</button><div class="hm-tools">${moreMenu()}</div></div></div></header>
-      <div class="wrap hm xh ed-wrap"><div class="ed-mast"><div><div class="ed-kicker">Exam Hub</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Default name for all exams" aria-label="Your name" maxlength="40"></div></div>
+      <header class="ed-nav"><div class="ed-nav-in"><div class="ed-brand-grp"><span class="ed-logo">M</span><b class="ed-title">Mock Desk</b></div><div class="ed-nav-r"><div class="hm-tools">${moreMenu()}</div></div></div></header>
+      <div class="wrap hm xh ed-wrap"><div class="ed-mast"><div><div class="ed-kicker">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Default name for all exams" aria-label="Your name" maxlength="40"></div></div>
       <section class="hm-hero ed-hero">${hubHero}</section>${hubCards}</div></div>`;
   }else if(lk==='tactile'){
     app.innerHTML=`<div class="wrap hm xh tac-wrap">
-      <header class="tac-bar"><div class="tac-bl"><span class="tac-orb-sm" aria-hidden="true"></span><div><div class="tac-tt">Mock Desk</div><div class="tac-ts">Tactile Glass &amp; Motion</div></div></div><div class="hm-tools"><button class="btn sm" data-act="theme">Look: Tactile</button>${moreMenu()}</div></header>
+      <header class="tac-bar"><div class="tac-bl"><span class="tac-orb-sm" aria-hidden="true"></span><div><div class="tac-tt">Mock Desk</div><div class="tac-ts">All exams</div></div></div><div class="hm-tools">${moreMenu()}</div></header>
       <div class="hm-head tac-greet"><div class="hm-hi"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Default name for all exams" aria-label="Your name" maxlength="40"></div></div>
       <section class="hm-hero tac-hero"><div class="tac-orb" aria-hidden="true"></div>${hubHero}</section>${hubCards}</div>`;
   }else if(lk==='luminous'){
     app.innerHTML=`<div class="wrap hm xh lum-wrap">
-      <div class="lum-top"><div class="lum-tl"><span class="lum-badge">LUMINOUS STUDIO</span></div><div class="hm-tools"><button class="btn sm" data-act="theme">Look: Luminous</button>${moreMenu()}</div></div>
-      <div class="hm-head lum-greet"><div class="hm-hi"><div class="hm-hello">Focus Hub ·</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Default name for all exams" aria-label="Your name" maxlength="40"></div></div>
-      <section class="hm-hero lum-hero">${hubHero}</section>${hubCards}</div>${lumDockHtml(false)}`;
+      <div class="lum-top"><div class="lum-tl"><span class="chip on">Mock Desk</span></div><div class="hm-tools">${moreMenu()}</div></div>
+      <div class="hm-head lum-greet"><div class="hm-hi"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Default name for all exams" aria-label="Your name" maxlength="40"></div></div>
+      <section class="hm-hero lum-hero">${hubHero}</section>${hubCards}</div>`;
   }else if(lk==='ai-native'){
     app.innerHTML=`<div class="ai-frame"><div class="wrap hm xh ai-wrap">
-      <header class="ai-bar"><div class="ai-bl"><span class="ai-dot" aria-hidden="true"></span><b>Mock Desk · Agentic</b><span class="chip">4 exams ready</span></div><div class="hm-tools"><button class="btn sm" data-act="theme">Look: AI-Native</button>${moreMenu()}</div></header>
-      <div class="ai-sec"><div class="hm-hi" style="margin-bottom:10px"><div class="hm-hello">Workspace owner</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Default name for all exams" aria-label="Your name" maxlength="40"></div><section class="hm-hero ai-hero">${hubHero}</section></div>
-      <div class="ai-sec"><div class="ai-sh"><span>Available Exam Engines</span></div>${hubCards}</div></div></div>`;
+      <header class="ai-bar"><div class="ai-bl"><span class="ai-dot" aria-hidden="true"></span><b>Mock Desk</b><span class="chip">4 exams</span></div><div class="hm-tools">${moreMenu()}</div></header>
+      <div class="ai-sec"><div class="hm-hi" style="margin-bottom:10px"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Default name for all exams" aria-label="Your name" maxlength="40"></div><section class="hm-hero ai-hero">${hubHero}</section></div>
+      <div class="ai-sec"><div class="ai-sh"><span>Exams</span></div>${hubCards}</div></div></div>`;
   }else{
     app.innerHTML=`<div class="wrap hm xh">
     <header class="hm-head"><div class="hm-hi"><div class="hm-hello">Hello,</div><input class="nm hm-name" id="candname" value="${esc(candName())}" placeholder="Default name for all exams" aria-label="Your name" maxlength="40"></div>
@@ -5520,15 +5511,15 @@ body:not(.exam-on) .msel>summary.nbsel.on{border-color:var(--accent);background:
   --m3-shadow:none; --m3-shadow2:0 4px 16px rgba(0,0,0,.45);
   background:var(--bg);
 }
-.ed-nav{position:sticky;top:0;z-index:80;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px clamp(14px,3vw,48px)}
-.ed-nav-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ed-nav{position:sticky;top:0;z-index:80;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px clamp(12px,2.6vw,64px)}
+.ed-nav-in{width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ed-brand-grp,.ed-nav-r,.ed-exlist{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ed-logo{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font:600 15px var(--f-serif);color:var(--accent)}
 .ed-title{font:600 17px var(--f-serif);letter-spacing:-.01em}
 .ed-exlist{background:var(--surface2);padding:3px;border-radius:8px;border:1px solid var(--line)}
 .ed-ex{border:0;background:transparent;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
 .ed-ex.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.ed-wrap{max-width:1200px!important;margin:0 auto!important;padding-top:20px!important}
+.ed-wrap{max-width:none!important;width:100%;padding-top:20px!important}
 .ed-mast{margin-bottom:16px}
 .ed-kicker{font:600 11px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
 .ed-pat{font-size:12.5px;color:var(--ink2);margin-top:4px}
@@ -5601,7 +5592,7 @@ body:not(.exam-on) .msel>summary.nbsel.on{border-color:var(--accent);background:
   background:radial-gradient(900px 460px at 8% -8%,rgba(109,40,217,.28) 0,transparent 60%),radial-gradient(800px 420px at 96% 4%,rgba(56,189,248,.18) 0,transparent 55%),var(--bg);
 }
 @keyframes rareorb{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.06) translateY(-2px)}}
-.tac-wrap{max-width:1140px!important;margin:0 auto!important}
+.tac-wrap{max-width:none!important;width:100%}
 .tac-bar{position:sticky;top:10px;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-radius:999px;border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:8px 10px 8px 14px;box-shadow:var(--m3-shadow);margin-bottom:14px}
 .tac-bl{display:flex;align-items:center;gap:10px}
 .tac-tt{font:700 14px var(--f-ui);line-height:1.15}
@@ -5658,7 +5649,7 @@ body:not(.exam-on) .msel>summary.nbsel.on{border-color:var(--accent);background:
   background:radial-gradient(900px 380px at 50% -10%,rgba(56,189,248,.16) 0,transparent 65%),radial-gradient(rgba(15,23,42,.08) 1px,transparent 1px) 0 0/22px 22px,var(--bg)!important;
   background-size:100% 100%,22px 22px,100% 100%!important;
 }
-.lum-wrap{max-width:1180px!important;margin:0 auto!important;padding-bottom:92px!important}
+.lum-wrap{max-width:none!important;width:100%;padding-bottom:32px!important}
 .lum-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 2px 10px}
 .lum-tl{display:flex;align-items:center;gap:8px}
 .lum-badge{font:700 10.5px var(--f-mono);letter-spacing:.12em;padding:4px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--accent-soft);color:var(--accent)}
@@ -5717,12 +5708,12 @@ body:not(.exam-on) .msel>summary.nbsel.on{border-color:var(--accent);background:
   --m3-shadow:none; --m3-shadow2:0 4px 16px rgba(0,0,0,.45);
   background:var(--bg);
 }
-.ai-frame{max-width:1120px;margin:0 auto;min-height:100vh;border-inline:1px dashed var(--line);background:var(--surface)}
-.ai-wrap{padding:0!important}
-.ai-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px dashed var(--line)}
+.ai-frame{width:100%;min-height:100vh;background:var(--surface)}
+.ai-wrap{max-width:none!important;width:100%;padding:0!important}
+.ai-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(12px,2.6vw,64px);border-bottom:1px dashed var(--line)}
 .ai-bl{display:flex;align-items:center;gap:10px}
 .ai-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.ai-sec{padding:18px 20px;border-top:1px dashed var(--line)}
+.ai-sec{padding:18px clamp(12px,2.6vw,64px);border-top:1px dashed var(--line)}
 .ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .ai-sh{font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
 .ai-brief{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:14px;align-items:stretch}
@@ -5730,7 +5721,7 @@ body:not(.exam-on) .msel>summary.nbsel.on{border-color:var(--accent);background:
 .ai-approve{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:18px;display:flex;flex-direction:column;justify-content:space-between}
 .ai-ak{font:700 10.5px var(--f-mono);letter-spacing:.08em;color:var(--accent);margin-bottom:6px}
 .ai-at{font:600 15.5px/1.35 var(--f-ui);color:var(--ink)}
-.ai-wrap>.up{margin:0!important;border:0!important;border-top:1px dashed var(--line)!important;border-radius:0!important;padding:16px 20px!important}
+.ai-wrap>.up{margin:0!important;border:0!important;border-top:1px dashed var(--line)!important;border-radius:0!important;padding:16px clamp(12px,2.6vw,64px)!important}
 @media(max-width:860px){.ai-brief{grid-template-columns:minmax(0,1fr)}.ai-frame{border-inline:0}}
 :root[data-look="ai-native"] body:not(.exam-on) .brand::before{border-radius:10px;background:var(--accent)}
 :root[data-look="ai-native"] body:not(.exam-on) .panel,
